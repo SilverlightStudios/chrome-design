@@ -175,12 +175,10 @@ export interface SettingsResponse {
 }
 
 export type CaptureVisibleTabResponse =
-  | { ok: true; dataUrl: string; width: number; height: number }
-  | { ok: false; error: string };
+  { ok: true; dataUrl: string; width: number; height: number } | { ok: false; error: string };
 
 export type FetchAssetResponse =
-  | { ok: true; dataUrl: string; bytes: number; mime: string }
-  | { ok: false; error: string };
+  { ok: true; dataUrl: string; bytes: number; mime: string } | { ok: false; error: string };
 
 export type PingResponse = { ok: true; open: boolean };
 

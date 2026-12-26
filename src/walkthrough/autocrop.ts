@@ -78,14 +78,7 @@ export const SETTINGS = {
  * dialog) keeps that thing in its crop, weighed like a click. Everything else is Scrawl's.
  */
 export type ItemKind =
-  | 'stroke'
-  | 'click'
-  | 'drag'
-  | 'laser'
-  | 'scroll'
-  | 'cursor'
-  | 'change'
-  | 'appear';
+  'stroke' | 'click' | 'drag' | 'laser' | 'scroll' | 'cursor' | 'change' | 'appear';
 const deliberate = (k: ItemKind) => k !== 'cursor' && k !== 'change';
 
 export interface Item {
