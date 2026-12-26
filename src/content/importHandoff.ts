@@ -22,6 +22,16 @@ export function isHandoffFile(file: File): boolean {
   return /\.(html?|zip)$/i.test(file.name) || file.type === 'text/html';
 }
 
+/** A handoff file comes from someone else: check what the import reads before trusting it. */
+function isPayload(value: unknown): value is HandoffPayload {
+  const payload = value as Partial<HandoffPayload> | null;
+  return (
+    payload?.kind === PAYLOAD_KIND &&
+    Array.isArray(payload.annotations) &&
+    typeof payload.page?.url === 'string'
+  );
+}
+
 /** The payload inside a handoff file's HTML (the last payload block; the header mentions it). */
 export function parseHandoffHtml(html: string): HandoffPayload | null {
   const blocks = [
@@ -29,8 +39,8 @@ export function parseHandoffHtml(html: string): HandoffPayload | null {
   ];
   for (let i = blocks.length - 1; i >= 0; i--) {
     try {
-      const payload = JSON.parse(blocks[i]![1]!.trim()) as HandoffPayload;
-      if (payload?.kind === PAYLOAD_KIND && Array.isArray(payload.annotations)) return payload;
+      const payload: unknown = JSON.parse(blocks[i]![1]!.trim());
+      if (isPayload(payload)) return payload;
     } catch {
       // the header's mention of the block, or a damaged copy
     }
@@ -64,8 +74,8 @@ export async function readHandoffFile(file: File): Promise<HandoffPayload | null
     for (const [name, data] of files) {
       if (!name.endsWith('handoff.json')) continue;
       try {
-        const payload = JSON.parse(decoder.decode(data)) as HandoffPayload;
-        if (payload?.kind === PAYLOAD_KIND) return payload;
+        const payload: unknown = JSON.parse(decoder.decode(data));
+        if (isPayload(payload)) return payload;
       } catch {
         // fall through to the .html inside
       }

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,6 +16,7 @@ import { buildHandoff } from '../src/export/build';
 import { extractScript } from '../src/export/prompt';
 import { crc32, zipEntries, zipFiles } from '../src/export/zip';
 import type { CommentThread, PageCapture } from '../src/shared/model';
+import { PAYLOAD_KIND } from '../src/shared/model';
 import { AT, sampleDoc } from './helpers';
 
 const URL_ = 'https://example.com/landing';
@@ -157,4 +159,15 @@ describe('bringing a handoff back', () => {
     const again = mergeFeedback(merged.annotations, theirs);
     expect(again.comments + again.replies + again.shapes + again.updated).toBe(0);
   });
+});
+
+it('rejects a handoff whose payload names no page or has no annotation list', () => {
+  const file = (payload: object) =>
+    `<script type="application/json" id="chrome-design-payload">${JSON.stringify(payload)}</script>`;
+  const kind = PAYLOAD_KIND;
+  expect(parseHandoffHtml(file({ kind, annotations: [] }))).toBeNull();
+  expect(parseHandoffHtml(file({ kind, page: { url: 'https://a.test/' } }))).toBeNull();
+  expect(
+    parseHandoffHtml(file({ kind, annotations: [], page: { url: 'https://a.test/' } })),
+  ).not.toBeNull();
 });
