@@ -1,8 +1,7 @@
 import { guessMime, toDataUrl } from '../shared/base64';
 
 export type FetchResult =
-  | { ok: true; dataUrl: string; bytes: number; mime: string }
-  | { ok: false; error: string };
+  { ok: true; dataUrl: string; bytes: number; mime: string } | { ok: false; error: string };
 
 /** A strategy for turning a URL into a data URL (page fetch, background fetch, …). */
 export type AssetFetcher = (url: string, maxBytes: number) => Promise<FetchResult>;

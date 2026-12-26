@@ -190,7 +190,7 @@ export function Dial({
             <i
               // biome-ignore lint/suspicious/noArrayIndexKey: fixed tick positions
               key={i}
-              style={{ left: `${((i + 1) / (steps <= 10 ? steps : 10)) * 100}%` }}
+              style={{ left: `${((i + 1) / Math.min(steps, 10)) * 100}%` }}
             />
           ))}
         </span>

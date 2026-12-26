@@ -13,7 +13,8 @@
       "!test-results",
       "!playwright-report",
       "!**/*.min.js",
-      "!dist-e2e"
+      "!dist-e2e",
+      "!**/*.md"
     ]
   },
   "formatter": {
@@ -46,6 +47,9 @@
       },
       "suspicious": {
         "noExplicitAny": "error"
+      },
+      "performance": {
+        "useDomNodeTextContent": "off"
       },
       "style": {
         "noNonNullAssertion": "off",
