@@ -2,7 +2,7 @@
 
 **Leave comments and sketches on any web page, then hand the whole lot to an AI to fix.**
 
-![A sample site with a comment being typed about its button, plus a circle and an arrow drawn over the picture](hero.png)
+![A sample site with a comment being typed about its button, plus a circle and an arrow drawn over the picture](https://github.com/user-attachments/assets/78457e1e-56c0-469c-974f-f8d14e5e5b9a)
 
 You're looking at your site and ten small things bother you. Explaining them in a chat means typing "the button, no, the other button, under the big heading" ten times. With this Chrome extension you click the button and say what's wrong with it. If words won't do, you draw on the page.
 
@@ -17,9 +17,9 @@ When you're done, press **Send to AI**. You get one file with a copy of the page
 - **Talk it through.** Point and circle things while you speak, and it takes pictures as you go. Add a transcript and your words land next to the right picture.
 - **Pass it to a person.** The file opens in any browser with the comments in place, and they can answer right there.
 
-![The price on a sample pricing card, selected, with its size and the space around it](measure.png)
+![The price on a sample pricing card, selected, with its size and the space around it](https://github.com/user-attachments/assets/332922f2-8fa1-4a3f-bea4-32659d0358b3)
 
-![The Send to AI panel, showing the message the AI will get](send.png)
+![The Send to AI panel, showing the message the AI will get](https://github.com/user-attachments/assets/56298393-804f-474d-aa58-764c32ecfe60)
 
 ## Where it stands
 
